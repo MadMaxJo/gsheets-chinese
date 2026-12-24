@@ -57,11 +57,7 @@ const SHEET_HTML = `
           <div class="col"><label>Race</label><input data-field="race" type="text" list="race-options" autocomplete="off" title="The six player races. Subraces such as Grey Elf or Deep Gnome are fine — they resolve to their base race. Anything unrecognised is flagged, not blocked."></div>
               <div class="col">
               <label>Gender</label>
-              <select data-field="gender">
-                <option value="">Please Select</option>
-                <option value="Male">Male</option>
-                <option value="Female">Female</option>
-              </select>
+              <input data-field="gender" type="text" placeholder="Enter gender">
             </div>
             <div class="col">
               <label>Alignment</label>
@@ -4113,7 +4109,7 @@ const SHEET_HTML = `
 	    <!-- The crop window is a FIXED 3:2 frame; the image moves behind it.
 	         Sizing the frame rather than a draggable selection makes a
 	         wrong-shaped result impossible. -->
-	    <div class="avatar-crop-frame" style="position:relative;width:100%;aspect-ratio:3 / 2;overflow:hidden;background:#000;border:1px solid var(--border);border-radius:var(--radius);cursor:grab;touch-action:none;">
+	    <div class="avatar-crop-frame" style="position:relative;width:100%;aspect-ratio:2 / 3;overflow:hidden;background:#000;border:1px solid var(--border);border-radius:var(--radius);cursor:grab;touch-action:none;">
 	      <img class="avatar-crop-img" alt="" style="position:absolute;transform-origin:0 0;user-select:none;-webkit-user-drag:none;pointer-events:none;">
 	    </div>
 

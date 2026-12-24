@@ -4178,7 +4178,7 @@ const ARMOR_TYPES = {
   leather:      { label: 'Leather',           ac:  8, weight: 15, thiefColumn: 'leather', rangerStealth: true,  metal: false },
   studded:      { label: 'Studded Leather',   ac:  7, weight: 25, thiefColumn: 'padded',  rangerStealth: true,  metal: true  },
   ring:         { label: 'Ring Mail',         ac:  7, weight: 30, thiefColumn: null,      rangerStealth: false, metal: true  },
-  hide:         { label: 'Hide',              ac:  6, weight: 30, thiefColumn: null,      rangerStealth: false, metal: false },
+  hide:         { label: 'Hide Armor',        ac:  6, weight: 30, thiefColumn: null,      rangerStealth: false, metal: false },
   brigandine:   { label: 'Brigandine',        ac:  6, weight: 35, thiefColumn: null,      rangerStealth: false, metal: true  },
   scale:        { label: 'Scale Mail',        ac:  6, weight: 40, thiefColumn: null,      rangerStealth: false, metal: true  },
   chain:        { label: 'Chain Mail',        ac:  5, weight: 40, thiefColumn: 'chain',   rangerStealth: false, metal: true  },

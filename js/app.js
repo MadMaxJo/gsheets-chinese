@@ -13,7 +13,7 @@ const AVATAR_MAX_SIZE = 12 * 1024 * 1024; // 12 MB
 
 // STORED SOURCE. What actually lives in the character record now -- the whole
 // uploaded image, not a crop of it, because character art is nearly always
-// portrait while the .avatar box is 3:2 landscape.
+// portrait, matching the vertical 2:3 .avatar box.
 //
 // 1024 is set by the portrait window, which caps at 300px wide: past roughly
 // 600px there is nothing left for a retina display to show. It is not set by
@@ -26,12 +26,12 @@ const AVATAR_MAX_SIZE = 12 * 1024 * 1024; // 12 MB
 const AVATAR_SRC_MAX = 1024;      // longest edge, px
 const AVATAR_SRC_QUALITY = 0.82;
 
-// PRINT RASTER dimensions -- no longer the stored size. 3:2, matching the
-// .avatar box and the print plate's portrait frame. 660px across a 150pt
+// PRINT RASTER dimensions -- no longer the stored size. 2:3, matching the
+// vertical .avatar box and cropper. 440px across a 150pt
 // printed frame is roughly 317 dpi, past the point where more pixels show on
 // paper. Produced on demand by avatarPrintDataUrl() and never saved.
-const AVATAR_OUT_W = 660;
-const AVATAR_OUT_H = 440;
+const AVATAR_OUT_W = 440;
+const AVATAR_OUT_H = 660;
 
 // JPEG rather than PNG: portraits are photographic, and a PNG of one is
 // typically ten times the size for no visible gain. Quality 0.85 is where the
@@ -7777,8 +7777,8 @@ function normalizeAvatar(a){
 
    The height and top percentages resolve against the box's HEIGHT while the
    width and left resolve against its WIDTH, so the two only agree if the crop
-   rectangle carries the same 3:2 ratio as the box. It always does -- the
-   cropper's frame is fixed at 3:2 -- but that is the assumption holding this
+   rectangle carries the same 2:3 ratio as the box. It always does -- the
+   cropper's frame is fixed at 2:3 -- but that is the assumption holding this
    up, which is why applyCrop keeps two decimals instead of rounding. */
 function applyAvatarCrop(box, img, crop){
   if (!crop || !crop.w || !crop.h) {
@@ -7799,6 +7799,23 @@ function applyAvatarCrop(box, img, crop){
   img.style.objectFit = 'fill';
 }
 
+function migrateAvatarCropToPortrait(rec, img){
+  if (!rec || !rec.crop || !rec.crop.w || !rec.crop.h || !img || !img.naturalWidth) return;
+  const targetRatio = AVATAR_OUT_W / AVATAR_OUT_H;
+  const crop = rec.crop;
+  const ratio = crop.w / crop.h;
+  // Older saved sheets used a landscape 3:2 crop. Preserve its centre while
+  // trimming the sides/top to the new vertical 2:3 frame.
+  if (Math.abs(ratio - targetRatio) < 0.001) return;
+  if (ratio > targetRatio) {
+    const w = crop.h * targetRatio;
+    rec.crop = { ...crop, x: +(crop.x + (crop.w - w) / 2).toFixed(2), w: +w.toFixed(2) };
+  } else {
+    const h = crop.w / targetRatio;
+    rec.crop = { ...crop, y: +(crop.y + (crop.h - h) / 2).toFixed(2), h: +h.toFixed(2) };
+  }
+}
+
 function setAvatar(root, avatar){
   const box = qs(root,'.avatar');
   const rec = normalizeAvatar(avatar);
@@ -7810,12 +7827,12 @@ function setAvatar(root, avatar){
   if(rec){
     const img = document.createElement('img');
     img.alt = '';
-    img.onload = () => applyAvatarCrop(box, img, rec.crop);
+    img.onload = () => { migrateAvatarCropToPortrait(rec, img); applyAvatarCrop(box, img, rec.crop); };
     img.src = rec.src;
     box.appendChild(img);
     // A data URL already in the decode cache can be complete before onload is
     // attached. Calling twice is harmless; never calling leaves it unframed.
-    if (img.complete && img.naturalWidth) applyAvatarCrop(box, img, rec.crop);
+    if (img.complete && img.naturalWidth) { migrateAvatarCropToPortrait(rec, img); applyAvatarCrop(box, img, rec.crop); }
   } else {
     const span = document.createElement('span');
     span.className='small placeholder';
@@ -8115,14 +8132,8 @@ function openAvatarCropper(root, tab, srcUrl, initCrop){
     sx = Math.max(0, Math.min(sx, nW));
     sy = Math.max(0, Math.min(sy, nH));
     sw = Math.min(sw, nW - sx);
-    // Derive h from w rather than trusting the frame's own height. sh started
-    // as f.h / scale, so sw/sh reduces to f.w/f.h -- and clientWidth and
-    // clientHeight are INTEGERS, so a frame CSS-sized at 3:2 reports as e.g.
-    // 472x314 (1.5032). That 0.1% was landing in every stored crop.
-    //
-    // Invisible in the thumbnail (a third of a pixel over a 300px box), but
-    // applyAvatarCrop's percentage maths states the rectangle is exactly 3:2,
-    // and a documented invariant should be true rather than nearly true.
+    // Derive height from width using the fixed 2:3 output ratio, rather than
+    // trusting integer-rounded frame dimensions.
     sh = Math.min(sw * AVATAR_OUT_H / AVATAR_OUT_W, nH - sy);
 
     if (!(sw > 0 && sh > 0)) {
@@ -8131,7 +8142,7 @@ function openAvatarCropper(root, tab, srcUrl, initCrop){
     }
 
     // Two decimals, not integers. The thumbnail maths in applyAvatarCrop relies
-    // on this rectangle holding the frame's 3:2 ratio, and rounding w and h
+    // on this rectangle holding the frame's 2:3 ratio, and rounding w and h
     // independently to whole pixels can break that by enough to letterbox.
     setAvatar(root, {
       src: srcUrl,
@@ -8155,6 +8166,17 @@ function openAvatarCropper(root, tab, srcUrl, initCrop){
     baseScale = Math.max(f.w / nW, f.h / nH);   // cover the frame at zoom 1
 
     if (initCrop && initCrop.w && initCrop.h) {
+      // Convert legacy 3:2 crops to the new 2:3 portrait window by trimming
+      // the sides around the old crop's centre. The original image is untouched.
+      const targetRatio = AVATAR_OUT_W / AVATAR_OUT_H;
+      const oldRatio = initCrop.w / initCrop.h;
+      if (oldRatio > targetRatio) {
+        const nw = initCrop.h * targetRatio;
+        initCrop = { ...initCrop, x: initCrop.x + (initCrop.w - nw) / 2, w: nw };
+      } else if (oldRatio < targetRatio) {
+        const nh = initCrop.w / targetRatio;
+        initCrop = { ...initCrop, y: initCrop.y + (initCrop.h - nh) / 2, h: nh };
+      }
       // Reopen on the SAME framing the player last chose, rather than resetting
       // to centre. Adjust is now a nudge, so landing somewhere else each time
       // would make it useless.
