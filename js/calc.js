@@ -5500,12 +5500,8 @@ async function renderSpellAccess(root) {
     const sphereCheckboxes = priestSpheresDiv.querySelector('.sphere-checkboxes');
     const sphereToolbar    = priestSpheresDiv.querySelector('.sphere-access-toolbar');
 
-    // The core spheres plus any this character's campaign setting unlocks
-    // (Dark Sun paraelementals, Spelljammer's Cosmos). Setting spheres are kept
-    // out of getAllSpheres() by design, so we append them per character here.
-    const settingKey = (root.querySelector('[data-field="campaign_setting"]')?.value) || 'core';
-    const extraSpheres = (typeof getSettingSpheres === 'function') ? getSettingSpheres(settingKey) : [];
-    const sphereList = getAllSpheres().concat(extraSpheres);
+    // Core priest spheres only.
+    const sphereList = getAllSpheres();
 
     // Rebuild every render so a setting change adds/removes the setting spheres.
     // Preserve each sphere's ACCESS LEVEL across the rebuild, not merely whether

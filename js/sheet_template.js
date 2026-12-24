@@ -218,18 +218,6 @@ const SHEET_HTML = `
             </div>
           </div>
           <div class="row" style="margin-top:8px">
-            <div class="col">
-              <label>Campaign Setting</label>
-              <div style="display:flex;align-items:center;gap:10px;">
-                <select data-field="campaign_setting" style="flex:0 0 200px;max-width:200px;"></select>
-                <div style="font-size:10px;color:var(--muted);line-height:1.3;">
-                  Currently affects only which priest spheres are available. Greyed
-                  options are recognized but have no mechanical effect yet.
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="row" style="margin-top:8px">
             <div class="col single-dual-field"><label>XP for Next Level</label><input data-field="xp_next" type="text" readonly></div>
             <div class="col single-dual-field">
               <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;">

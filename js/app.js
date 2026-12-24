@@ -6159,7 +6159,6 @@ function collectSheet(root){
 	level: val(root,'level'),
 	kit: val(root,'kit'),
     alignment: val(root,'alignment'),
-    campaign_setting: val(root,'campaign_setting') || 'core',
     xp: val(root,'xp'),
     char_type: val(root,'char_type'),
     mc_class1: val(root,'mc_class1'),
@@ -6933,9 +6932,6 @@ function showSpellMigrationBanner(root, changes) {
   banner.style.display = 'block';
   banner.querySelector('.dismiss-spell-migration').onclick = () => { banner.style.display = 'none'; };
 }
-
-// Populate the Campaign Setting dropdown from CAMPAIGN_SETTINGS. Greyed
-// (disabled:false) settings appear but are non-selectable. Idempotent.
 // === ALIGNMENT DROPDOWN (PHB Chapter 4) ===
 // Options are built from ALIGNMENTS in tables.js so the vocabulary lives in
 // exactly one place. Two menus come off the same data: the character's own,
@@ -7048,26 +7044,6 @@ function setAlignmentValue(root, raw) {
   fillAlignmentSelect(sel, raw, 'character');
 }
 
-function populateCampaignSettings(root) {
-  const sel = root.querySelector('[data-field="campaign_setting"]');
-  if (!sel || sel.options.length > 0) return;
-  if (typeof CAMPAIGN_SETTINGS === 'undefined') return;
-  Object.keys(CAMPAIGN_SETTINGS).forEach(key => {
-    const s = CAMPAIGN_SETTINGS[key];
-    const opt = document.createElement('option');
-    opt.value = key;
-    opt.textContent = s.enabled ? s.label : s.label + ' \u2014 (no effect yet)';
-    opt.disabled = !s.enabled;
-    sel.appendChild(opt);
-  });
-  // Changing the setting re-renders the priest sphere menu so setting-specific
-  // spheres appear/disappear, and marks the sheet unsaved.
-  sel.addEventListener('change', () => {
-    if (typeof renderSpellAccess === 'function') renderSpellAccess(root);
-    markUnsaved(document.querySelector('.tab.active'), true, root);
-  });
-}
-
 function loadSheet(root, data){
   if(!data) return;
 
@@ -7113,7 +7089,6 @@ function loadSheet(root, data){
   const tab = getTabForRoot(root);
 
   const m = data.meta || {};
-  populateCampaignSettings(root);   // options must exist before we set the value
   val(root,'name',m.name||'');
   val(root,'player',m.player||'');
   // Absent on every record saved before the field existed, which reads as empty
@@ -7123,21 +7098,9 @@ function loadSheet(root, data){
   val(root,'gender',m.gender||'');
   val(root,'clazz',m.clazz||'');
   val(root,'level',m.level||'');
-  // Options must exist before we set the value -- the same rule as
-  // populateCampaignSettings above, which was fixed for this exact defect.
-  // Setting a <select> to an option that does not exist yet fails SILENTLY and
-  // leaves it at "". populateKitDropdown then ran hundreds of lines later,
-  // read the already-empty value as its "current selection", and faithfully
-  // restored the emptiness -- so every character silently lost its kit on load.
-  //
-  // It reads only clazz (set on the line above); isMultiClass parses the class
-  // string and getKitsForClass takes a class name, so neither needs char_type,
-  // which is not restored until further down. It is called again later in
-  // loadSheet, which is harmless -- the second call preserves the selection.
   populateKitDropdown(root);
   val(root,'kit',m.kit||'');
   setAlignmentValue(root, m.alignment || '');
-  val(root,'campaign_setting', m.campaign_setting || 'core');
   val(root,'xp',m.xp||'');
   // Load multi-class/dual-class data (backward compatible - defaults to 'single')
   val(root,'char_type',m.char_type||'single');
@@ -8371,7 +8334,6 @@ function bindSheet(root, tab){
   // Populate the Campaign Setting dropdown for EVERY sheet (new or loaded).
   // loadSheet also calls this, but new characters never go through loadSheet,
   // so without this a brand-new sheet's dropdown would be empty until saved.
-  populateCampaignSettings(root);
 
   // Tab title auto-update from Name
   const nameInput = qs(root,'[data-field="name"]');
