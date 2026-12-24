@@ -82,7 +82,8 @@ async function loadSpells() {
         const sphereSetting = Array.isArray(spell.spheresSetting) ? spell.spheresSetting.join(', ') : (spell.spheresSetting || '');
 
         return {
-          name: spell.name,
+          name: spell.nameZh || spell.name,
+          nameEn: spell.nameEn || spell.name,
           level: level,
           class: (spell.class || '').toLowerCase(),
           school: school,
@@ -229,13 +230,14 @@ function migrateSavedSpells(spellArray) {
   if (!Array.isArray(spellArray) || SPELLS_DB.length === 0) return [];
 
   const byName = {};
-  SPELLS_DB.forEach(s => { byName[s.name.toLowerCase()] = s; });
+  SPELLS_DB.forEach(s => { byName[s.name.toLowerCase()] = s; if (s.nameEn) byName[s.nameEn.toLowerCase()] = s; });
 
   const levelChanges = [];
 
   spellArray.forEach(saved => {
     const match = byName[(saved.name || '').toLowerCase()];
     if (!match) return; // unknown / homebrew: never touch
+    if (match.nameEn && saved.name.toLowerCase() === match.nameEn.toLowerCase()) saved.name = match.name;
 
     // --- silent cleanups ---
     const canonCS = spellClassification(match);

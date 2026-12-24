@@ -6854,6 +6854,7 @@ async function renderSpellBrowser(root) {
   // options can be computed by applying every predicate EXCEPT its own (faceting).
   const matchSearch = spell => !searchTerm ||
     spell.name.toLowerCase().includes(searchTerm) ||
+    (spell.nameEn || '').toLowerCase().includes(searchTerm) ||
     spell.description.toLowerCase().includes(searchTerm);
   const matchLevel = spell => {
     if (!levelFilter) return true;
@@ -7218,7 +7219,7 @@ async function renderLanguageBrowser(root) {
   // Apply search filter
   if (searchTerm) {
     filteredLanguages = filteredLanguages.filter(lang => 
-      lang.Language.toLowerCase().includes(searchTerm) ||
+      lang.Language.toLowerCase().includes(searchTerm) || (lang['Language Chinese'] || '').toLowerCase().includes(searchTerm) ||
       (lang.Description && lang.Description.toLowerCase().includes(searchTerm)) ||
       (lang['Language Class'] && lang['Language Class'].toLowerCase().includes(searchTerm)) ||
       (lang['Native Race'] && lang['Native Race'].toLowerCase().includes(searchTerm))
@@ -7236,7 +7237,7 @@ async function renderLanguageBrowser(root) {
   if (!rarityFilter) {
     // No filter - sort alphabetically by name only
     filteredLanguages.sort((a, b) => {
-      return a.Language.localeCompare(b.Language);
+      return (a['Language Chinese'] || a.Language).localeCompare(b['Language Chinese'] || b.Language);
     });
   } else {
     // Filter selected - sort by rarity, then name
@@ -7245,7 +7246,7 @@ async function renderLanguageBrowser(root) {
       const rarityA = rarityOrder[a.Rarity] || 999;
       const rarityB = rarityOrder[b.Rarity] || 999;
       if (rarityA !== rarityB) return rarityA - rarityB;
-      return a.Language.localeCompare(b.Language);
+      return (a['Language Chinese'] || a.Language).localeCompare(b['Language Chinese'] || b.Language);
     });
   }
   
@@ -7266,7 +7267,7 @@ async function renderLanguageBrowser(root) {
     infoDiv.style.flex = '1';
     infoDiv.innerHTML = `
       <div>
-        <strong>${lang.Language}</strong>
+        <strong>${lang['Language Chinese'] || lang.Language}</strong>
         <span style="margin-left:8px;font-size:11px;color:var(--muted);">${lang.Rarity || 'Unknown'}</span>
       </div>
       <div style="font-size:11px;color:var(--muted);margin-top:2px;">
@@ -7314,7 +7315,7 @@ function addLanguageProficiency(root, lang) {
   // Check if language already learned
   const alreadyLearned = root._languages.some(l => l.name === lang.Language);
   if (alreadyLearned) {
-    alert(`You already know ${lang.Language}!`);
+    alert(`You already know ${lang['Language Chinese'] || lang.Language}!`);
     return;
   }
   

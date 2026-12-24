@@ -1,11 +1,12 @@
 [
   {
-    "Language": "Common",
+    "Language": "通用语",
     "Language Class": "Human languages",
     "Root Language": "None",
     "Native Race": "Human",
     "Rarity": "Common",
-    "Description": ""
+    "Description": "",
+    "Language English": "Common"
   },
   {
     "Language": "Baklunish",
@@ -168,20 +169,22 @@
     "Description": ""
   },
   {
-    "Language": "Dwarvish",
+    "Language": "矮人语",
     "Language Class": "Common non-human languages",
     "Root Language": "None",
     "Native Race": "Dwarf",
     "Rarity": "Common",
-    "Description": ""
+    "Description": "",
+    "Language English": "Dwarvish"
   },
   {
-    "Language": "Elvish",
+    "Language": "精灵语",
     "Language Class": "Common non-human languages",
     "Root Language": "None",
     "Native Race": "Elf",
     "Rarity": "Common",
-    "Description": ""
+    "Description": "",
+    "Language English": "Elvish"
   },
   {
     "Language": "Hill Giant",
@@ -192,12 +195,13 @@
     "Description": ""
   },
   {
-    "Language": "Gnome",
+    "Language": "侏儒语",
     "Language Class": "Common non-human languages",
     "Root Language": "None",
     "Native Race": "Gnome",
     "Rarity": "Common",
-    "Description": ""
+    "Description": "",
+    "Language English": "Gnome"
   },
   {
     "Language": "Burrowing Mammal Speech",
@@ -208,60 +212,67 @@
     "Description": "The simple common speech of burrowing mammals -- moles, badgers, weasels, shrews, ground squirrels, and the like. Gnomes may learn this as one of their initial languages (PHB, Gnomes). It conveys only basic concepts; it is not a full language."
   },
   {
-    "Language": "Goblin",
+    "Language": "地精语",
     "Language Class": "Common non-human languages",
     "Root Language": "None",
     "Native Race": "Goblin",
     "Rarity": "Common",
-    "Description": ""
+    "Description": "",
+    "Language English": "Goblin"
   },
   {
-    "Language": "Halfling",
+    "Language": "半身人语",
     "Language Class": "Common non-human languages",
     "Root Language": "None",
     "Native Race": "Halfling",
     "Rarity": "Common",
-    "Description": ""
+    "Description": "",
+    "Language English": "Halfling"
   },
   {
-    "Language": "Hobgoblin",
+    "Language": "大地精语",
     "Language Class": "Common non-human languages",
     "Root Language": "None",
     "Native Race": "Hobgoblin",
     "Rarity": "Common",
-    "Description": ""
+    "Description": "",
+    "Language English": "Hobgoblin"
   },
   {
-    "Language": "Kobold",
+    "Language": "狗头人语",
     "Language Class": "Common non-human languages",
     "Root Language": "None",
     "Native Race": "Kobold",
     "Rarity": "Common",
-    "Description": ""
+    "Description": "",
+    "Language English": "Kobold"
   },
   {
-    "Language": "Lizardman",
+    "Language": "蜥蜴人语",
     "Language Class": "Common non-human languages",
     "Root Language": "None",
     "Native Race": "Lizardman",
     "Rarity": "Common",
-    "Description": ""
+    "Description": "",
+    "Language English": "Lizardman"
   },
   {
-    "Language": "Ogrish",
+    "Language": "食人魔语",
     "Language Class": "Common non-human languages",
     "Root Language": "None",
     "Native Race": "Ogre",
     "Rarity": "Common",
-    "Description": ""
+    "Description": "",
+    "Language English": "Ogrish"
   },
   {
-    "Language": "Orcish",
+    "Language": "兽人语",
     "Language Class": "Common non-human languages",
     "Root Language": "None",
     "Native Race": "Orc",
     "Rarity": "Common",
-    "Description": ""
+    "Description": "",
+    "Language English": "Orcish"
   },
   {
     "Language": "Booka",
