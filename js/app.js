@@ -2375,8 +2375,8 @@ function makeSpellNode(data={}, onChange){
   const el=document.createElement('div');
   el.className='item';
   el.innerHTML=
-    '<input class="title" placeholder="Spell" value="'+escapeHtml(data.name||'')+'">' +
-    '<input class="val" placeholder="Level" value="'+escapeHtml(data.level||'')+'">' +
+    '<input class="title" placeholder="" value="'+escapeHtml(data.name||'')+'">' +
+    '<input class="val" placeholder="" value="'+escapeHtml(data.level||'')+'">' +
     '<button class="rm">Remove</button>';
   el.querySelector('.rm').onclick=()=>{ el.remove(); onChange && onChange(); };
   el.querySelectorAll('input,textarea').forEach(inp=>
@@ -3977,7 +3977,7 @@ function makeMountNode(m, onChange){
   el.innerHTML =
     '<div class="fol-rail"></div>' +
     '<div class="fol-r1">' +
-      '<input class="mount-name" placeholder="e.g., Shadowfax" value="'+escapeHtml(m.name||'')+'">' +
+      '<input class="mount-name" placeholder="" value="'+escapeHtml(m.name||'')+'">' +
       '<select class="mount-status">' +
         '<option value="Active"'+((m.status||'Active')==='Active'?' selected':'')+'>Active</option>' +
         '<option value="Retired"'+((m.status||'')==='Retired'?' selected':'')+'>Retired</option>' +
@@ -3996,45 +3996,45 @@ function makeMountNode(m, onChange){
       '<button class="rm">Remove</button>' +
     '</div>' +
     '<div class="fol-r2">' +
-      '<span class="fol-stat">hp<input class="mount-hp" type="number" placeholder="0" value="'+escapeHtml(m.hp||'')+'"></span>' +
-      '<span class="fol-stat">ac<input class="mount-ac" type="number" placeholder="10" value="'+escapeHtml(m.ac||'')+'"></span>' +
-      '<span class="fol-stat">mv<input class="mount-movement" placeholder="e.g., 24" value="'+escapeHtml(m.movement||'')+'"></span>' +
-      '<span class="fol-stat wide">carries<input class="mount-capacity" placeholder="e.g., 400 lbs" value="'+escapeHtml(m.capacity||'')+'"></span>' +
+      '<span class="fol-stat">hp<input class="mount-hp" type="number" placeholder="" value="'+escapeHtml(m.hp||'')+'"></span>' +
+      '<span class="fol-stat">ac<input class="mount-ac" type="number" placeholder="" value="'+escapeHtml(m.ac||'')+'"></span>' +
+      '<span class="fol-stat">mv<input class="mount-movement" placeholder="" value="'+escapeHtml(m.movement||'')+'"></span>' +
+      '<span class="fol-stat wide">carries<input class="mount-capacity" placeholder="" value="'+escapeHtml(m.capacity||'')+'"></span>' +
     '</div>' +
     '<div class="mount-details" style="display:none;margin-top:8px;">' +
     '<div class="mount-animal-fields" style="display:'+(m.type==='Animal'?'block':'none')+';margin-bottom:8px;">' +
       '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px;">' +
         '<div><label style="font-size:11px;color:var(--muted);">Species</label>' +
-          '<input class="mount-species" placeholder="e.g., War Horse" value="'+escapeHtml(m.species||'')+'" style="width:100%;"></div>' +
+          '<input class="mount-species" placeholder="" value="'+escapeHtml(m.species||'')+'" style="width:100%;"></div>' +
         '<div><label style="font-size:11px;color:var(--muted);">HD</label>' +
-          '<input class="mount-hd" placeholder="e.g., 3+3" value="'+escapeHtml(m.hd||'')+'" style="width:100%;"></div>' +
+          '<input class="mount-hd" placeholder="" value="'+escapeHtml(m.hd||'')+'" style="width:100%;"></div>' +
         '<div><label style="font-size:11px;color:var(--muted);">THAC0</label>' +
-          '<input class="mount-thac0" type="number" placeholder="20" value="'+escapeHtml(m.thac0||'')+'" style="width:100%;"></div>' +
+          '<input class="mount-thac0" type="number" placeholder="" value="'+escapeHtml(m.thac0||'')+'" style="width:100%;"></div>' +
         '<div><label style="font-size:11px;color:var(--muted);"># of Attacks</label>' +
-          '<input class="mount-attacks" placeholder="e.g., 3" value="'+escapeHtml(m.attacks||'')+'" style="width:100%;"></div>' +
+          '<input class="mount-attacks" placeholder="" value="'+escapeHtml(m.attacks||'')+'" style="width:100%;"></div>' +
         '<div><label style="font-size:11px;color:var(--muted);">Morale</label>' +
-          '<input class="mount-morale" type="number" placeholder="--" value="'+escapeHtml(m.morale||'')+'" style="width:100%;"></div>' +
+          '<input class="mount-morale" type="number" placeholder="" value="'+escapeHtml(m.morale||'')+'" style="width:100%;"></div>' +
         '<div><label style="font-size:11px;color:var(--muted);">STR</label>' +
-          '<input class="mount-str" type="number" placeholder="--" value="'+escapeHtml(m.str||'')+'" style="width:100%;"></div>' +
+          '<input class="mount-str" type="number" placeholder="" value="'+escapeHtml(m.str||'')+'" style="width:100%;"></div>' +
         '<div><label style="font-size:11px;color:var(--muted);">DEX</label>' +
-          '<input class="mount-dex" type="number" placeholder="--" value="'+escapeHtml(m.dex||'')+'" style="width:100%;"></div>' +
+          '<input class="mount-dex" type="number" placeholder="" value="'+escapeHtml(m.dex||'')+'" style="width:100%;"></div>' +
         '<div><label style="font-size:11px;color:var(--muted);">CON</label>' +
-          '<input class="mount-con" type="number" placeholder="--" value="'+escapeHtml(m.con||'')+'" style="width:100%;"></div>' +
+          '<input class="mount-con" type="number" placeholder="" value="'+escapeHtml(m.con||'')+'" style="width:100%;"></div>' +
         '<div><label style="font-size:11px;color:var(--muted);">INT</label>' +
-          '<input class="mount-int" type="number" placeholder="--" value="'+escapeHtml(m.int||'')+'" style="width:100%;"></div>' +
+          '<input class="mount-int" type="number" placeholder="" value="'+escapeHtml(m.int||'')+'" style="width:100%;"></div>' +
         '<div><label style="font-size:11px;color:var(--muted);">WIS</label>' +
-          '<input class="mount-wis" type="number" placeholder="--" value="'+escapeHtml(m.wis||'')+'" style="width:100%;"></div>' +
+          '<input class="mount-wis" type="number" placeholder="" value="'+escapeHtml(m.wis||'')+'" style="width:100%;"></div>' +
         '<div><label style="font-size:11px;color:var(--muted);">CHA</label>' +
-          '<input class="mount-cha" type="number" placeholder="--" value="'+escapeHtml(m.cha||'')+'" style="width:100%;"></div>' +
+          '<input class="mount-cha" type="number" placeholder="" value="'+escapeHtml(m.cha||'')+'" style="width:100%;"></div>' +
         '<div><label style="font-size:11px;color:var(--muted);">PER</label>' +
-          '<input class="mount-per" type="number" placeholder="--" value="'+escapeHtml(m.per||'')+'" style="width:100%;"></div>' +
+          '<input class="mount-per" type="number" placeholder="" value="'+escapeHtml(m.per||'')+'" style="width:100%;"></div>' +
         '<div><label style="font-size:11px;color:var(--muted);">COM</label>' +
-          '<input class="mount-com" type="number" placeholder="--" value="'+escapeHtml(m.com||'')+'" style="width:100%;"></div>' +
+          '<input class="mount-com" type="number" placeholder="" value="'+escapeHtml(m.com||'')+'" style="width:100%;"></div>' +
       '</div>' +
     '</div>' +
       '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px;">' +
         '<div><label style="font-size:11px;color:var(--muted);">Cost</label>' +
-          '<input class="mount-cost" placeholder="e.g., 250 gp" value="'+escapeHtml(m.cost||'')+'" style="width:100%;"></div>' +
+          '<input class="mount-cost" placeholder="" value="'+escapeHtml(m.cost||'')+'" style="width:100%;"></div>' +
       '</div>' +
       '<label style="font-size:11px;color:var(--muted);display:block;margin-bottom:2px;">Special Abilities</label>' +
       '<textarea class="mount-abilities" placeholder="" style="width:100%;min-height:60px;resize:vertical;overflow-y:hidden;">'+escapeHtml(m.abilities||'')+'</textarea>' +
@@ -4138,7 +4138,7 @@ function makeHenchmanNode(h, onChange){
   el.innerHTML =
     '<div class="fol-rail"></div>' +
     '<div class="fol-r1">' +
-      '<input class="henchman-name" placeholder="e.g., Garrett the Bold" value="'+escapeHtml(h.name||'')+'">' +
+      '<input class="henchman-name" placeholder="" value="'+escapeHtml(h.name||'')+'">' +
       '<select class="henchman-status fol-status" style="font-size:11px;padding:2px 6px;">' +
         '<option value="Active"'+((h.status||'Active')==='Active'?' selected':'')+'>Active</option>' +
         '<option value="Retired"'+((h.status||'')==='Retired'?' selected':'')+'>Retired</option>' +
@@ -4149,11 +4149,11 @@ function makeHenchmanNode(h, onChange){
       '<button class="rm btn-danger">Remove</button>' +
     '</div>' +
     '<div class="fol-r2">' +
-      '<span class="fol-stat">hp<input class="henchman-hp" type="number" placeholder="--" value="'+escapeHtml(h.hp||'')+'"></span>' +
-      '<span class="fol-stat">ac<input class="henchman-ac" type="number" placeholder="--" value="'+escapeHtml(h.ac||'')+'"></span>' +
-      '<span class="fol-stat">thac0<input class="henchman-thac0" type="number" placeholder="--" value="'+escapeHtml(h.thac0||'')+'"></span>' +
-      '<span class="fol-stat">loyalty<input class="henchman-loyalty" type="number" placeholder="--" title="Your Loyalty Base from PHB Table 6 modifies this. The loyalty and morale checks themselves are the DM\'s -- PHB Ch.12 refers them to the DMG." value="'+escapeHtml(h.loyalty||'')+'"></span>' +
-      '<span class="fol-stat">morale<input class="henchman-morale" type="number" placeholder="--" value="'+escapeHtml(h.morale||'')+'"></span>' +
+      '<span class="fol-stat">hp<input class="henchman-hp" type="number" placeholder="" value="'+escapeHtml(h.hp||'')+'"></span>' +
+      '<span class="fol-stat">ac<input class="henchman-ac" type="number" placeholder="" value="'+escapeHtml(h.ac||'')+'"></span>' +
+      '<span class="fol-stat">thac0<input class="henchman-thac0" type="number" placeholder="" value="'+escapeHtml(h.thac0||'')+'"></span>' +
+      '<span class="fol-stat">loyalty<input class="henchman-loyalty" type="number" placeholder="" title="Your Loyalty Base from PHB Table 6 modifies this. The loyalty and morale checks themselves are the DM\'s -- PHB Ch.12 refers them to the DMG." value="'+escapeHtml(h.loyalty||'')+'"></span>' +
+      '<span class="fol-stat">morale<input class="henchman-morale" type="number" placeholder="" value="'+escapeHtml(h.morale||'')+'"></span>' +
       '<span class="fol-stat wide">share<select class="henchman-share">' +
         '<option value=""'+(sh===''?' selected':'')+'>--</option>' +
         '<option value="Half share"'+(sh==='Half share'?' selected':'')+'>Half share</option>' +
@@ -4165,27 +4165,27 @@ function makeHenchmanNode(h, onChange){
     '<div class="henchman-details" style="display:none;margin-top:8px;">' +
       '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px;">' +
         '<div><label style="font-size:11px;color:var(--muted);">Race</label>' +
-          '<input class="henchman-race" placeholder="e.g., Human" value="'+escapeHtml(h.race||'')+'" style="width:100%;"></div>' +
+          '<input class="henchman-race" placeholder="" value="'+escapeHtml(h.race||'')+'" style="width:100%;"></div>' +
         '<div><label style="font-size:11px;color:var(--muted);">Class</label>' +
-          '<input class="henchman-class" placeholder="e.g., Fighter" value="'+escapeHtml(h.class||'')+'" style="width:100%;"></div>' +
+          '<input class="henchman-class" placeholder="" value="'+escapeHtml(h.class||'')+'" style="width:100%;"></div>' +
         '<div><label style="font-size:11px;color:var(--muted);">Level</label>' +
-          '<input class="henchman-level" type="number" placeholder="--" value="'+escapeHtml(h.level||'')+'" style="width:100%;"></div>' +
+          '<input class="henchman-level" type="number" placeholder="" value="'+escapeHtml(h.level||'')+'" style="width:100%;"></div>' +
         '<div><label style="font-size:11px;color:var(--muted);">STR</label>' +
-          '<input class="henchman-str" type="number" placeholder="--" value="'+escapeHtml(h.str||'')+'" style="width:100%;"></div>' +
+          '<input class="henchman-str" type="number" placeholder="" value="'+escapeHtml(h.str||'')+'" style="width:100%;"></div>' +
         '<div><label style="font-size:11px;color:var(--muted);">DEX</label>' +
-          '<input class="henchman-dex" type="number" placeholder="--" value="'+escapeHtml(h.dex||'')+'" style="width:100%;"></div>' +
+          '<input class="henchman-dex" type="number" placeholder="" value="'+escapeHtml(h.dex||'')+'" style="width:100%;"></div>' +
         '<div><label style="font-size:11px;color:var(--muted);">CON</label>' +
-          '<input class="henchman-con" type="number" placeholder="--" value="'+escapeHtml(h.con||'')+'" style="width:100%;"></div>' +
+          '<input class="henchman-con" type="number" placeholder="" value="'+escapeHtml(h.con||'')+'" style="width:100%;"></div>' +
         '<div><label style="font-size:11px;color:var(--muted);">INT</label>' +
-          '<input class="henchman-int" type="number" placeholder="--" value="'+escapeHtml(h.int||'')+'" style="width:100%;"></div>' +
+          '<input class="henchman-int" type="number" placeholder="" value="'+escapeHtml(h.int||'')+'" style="width:100%;"></div>' +
         '<div><label style="font-size:11px;color:var(--muted);">WIS</label>' +
-          '<input class="henchman-wis" type="number" placeholder="--" value="'+escapeHtml(h.wis||'')+'" style="width:100%;"></div>' +
+          '<input class="henchman-wis" type="number" placeholder="" value="'+escapeHtml(h.wis||'')+'" style="width:100%;"></div>' +
         '<div><label style="font-size:11px;color:var(--muted);">CHA</label>' +
-          '<input class="henchman-cha" type="number" placeholder="--" value="'+escapeHtml(h.cha||'')+'" style="width:100%;"></div>' +
+          '<input class="henchman-cha" type="number" placeholder="" value="'+escapeHtml(h.cha||'')+'" style="width:100%;"></div>' +
         '<div><label style="font-size:11px;color:var(--muted);">PER</label>' +
-          '<input class="henchman-per" type="number" placeholder="--" value="'+escapeHtml(h.per||'')+'" style="width:100%;"></div>' +
+          '<input class="henchman-per" type="number" placeholder="" value="'+escapeHtml(h.per||'')+'" style="width:100%;"></div>' +
         '<div><label style="font-size:11px;color:var(--muted);">COM</label>' +
-          '<input class="henchman-com" type="number" placeholder="--" value="'+escapeHtml(h.com||'')+'" style="width:100%;"></div>' +
+          '<input class="henchman-com" type="number" placeholder="" value="'+escapeHtml(h.com||'')+'" style="width:100%;"></div>' +
         '<div><label style="font-size:11px;color:var(--muted);">Alignment</label>' +
           alignmentSelectHTML('henchman-alignment', h.alignment) + '</div>' +
       '</div>' +
@@ -4275,7 +4275,7 @@ function makeHirelingNode(h, onChange){
   el.innerHTML =
     '<div class="fol-rail"></div>' +
     '<div class="fol-r1">' +
-      '<input class="hireling-name" placeholder="e.g., 10 Men-at-Arms" value="'+escapeHtml(h.name||'')+'">' +
+      '<input class="hireling-name" placeholder="" value="'+escapeHtml(h.name||'')+'">' +
       '<select class="hireling-status">' +
         '<option value="Active"'+((h.status||'Active')==='Active'?' selected':'')+'>Active</option>' +
         '<option value="Retired"'+((h.status||'')==='Retired'?' selected':'')+'>Retired</option>' +
@@ -4286,8 +4286,8 @@ function makeHirelingNode(h, onChange){
       '<button class="rm btn-danger">Remove</button>' +
     '</div>' +
     '<div class="fol-r2">' +
-      '<span class="fol-stat">qty<input class="hireling-quantity" type="number" placeholder="1" value="'+escapeHtml(h.quantity||'')+'"></span>' +
-      '<span class="fol-stat grow">purpose<input class="hireling-purpose" placeholder="e.g., Guard the stronghold" value="'+escapeHtml(h.purpose||'')+'"></span>' +
+      '<span class="fol-stat">qty<input class="hireling-quantity" type="number" placeholder="" value="'+escapeHtml(h.quantity||'')+'"></span>' +
+      '<span class="fol-stat grow">purpose<input class="hireling-purpose" placeholder="" value="'+escapeHtml(h.purpose||'')+'"></span>' +
     '</div>' +
     '<div class="hireling-details" style="display:none;margin-top:8px;">' +
       '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px;">' +
@@ -4304,37 +4304,37 @@ function makeHirelingNode(h, onChange){
         // Relabelled from "Type": this is the OCCUPATION, the thing Chapter 12
         // lists as archer, armorer, sage, spy. The stored key stays `type`.
         '<div><label style="font-size:11px;color:var(--muted);">Wage</label>' +
-          '<input class="hireling-wage" placeholder="e.g., 2 gp/month" value="'+escapeHtml(h.wage||'')+'" style="width:100%;"></div>' +
+          '<input class="hireling-wage" placeholder="" value="'+escapeHtml(h.wage||'')+'" style="width:100%;"></div>' +
         '<div><label class="hireling-duration-label" style="font-size:11px;color:var(--muted);">Duration</label>' +
-          '<input class="hireling-duration" placeholder="e.g., 6 months" value="'+escapeHtml(h.duration||'')+'" style="width:100%;"></div>' +
+          '<input class="hireling-duration" placeholder="" value="'+escapeHtml(h.duration||'')+'" style="width:100%;"></div>' +
         '<div><label style="font-size:11px;color:var(--muted);">Occupation</label>' +
-          '<input class="hireling-type" placeholder="e.g., Men-at-Arms, Torchbearer" value="'+escapeHtml(h.type||'')+'" style="width:100%;"></div>' +
+          '<input class="hireling-type" placeholder="" value="'+escapeHtml(h.type||'')+'" style="width:100%;"></div>' +
         // PHB Ch.12 gives followers the one thing most hirelings lack: they
         // "can increase in level", and every follower in a unit advances at the
         // same time. The card had THAC0 and a full ability spread but nowhere
         // to record the level itself, so the rule had no home.
         '<div><label style="font-size:11px;color:var(--muted);">Level</label>' +
-          '<input class="hireling-level" type="number" placeholder="--" title="PHB Ch.12. Followers can gain levels, and ALL followers in a unit advance together -- one figure covers the whole unit. Most hirelings never advance at all." value="'+escapeHtml(h.level||'')+'" style="width:100%;"></div>' +
+          '<input class="hireling-level" type="number" placeholder="" title="PHB Ch.12. Followers can gain levels, and ALL followers in a unit advance together -- one figure covers the whole unit. Most hirelings never advance at all." value="'+escapeHtml(h.level||'')+'" style="width:100%;"></div>' +
         '<div><label style="font-size:11px;color:var(--muted);">Alignment</label>' +
           alignmentSelectHTML('hireling-alignment', h.alignment) + '</div>' +
         '<div><label style="font-size:11px;color:var(--muted);">THAC0</label>' +
-          '<input class="hireling-thac0" type="number" placeholder="--" value="'+escapeHtml(h.thac0||'')+'" style="width:100%;"></div>' +
+          '<input class="hireling-thac0" type="number" placeholder="" value="'+escapeHtml(h.thac0||'')+'" style="width:100%;"></div>' +
         '<div><label style="font-size:11px;color:var(--muted);">STR</label>' +
-          '<input class="hireling-str" type="number" placeholder="--" value="'+escapeHtml(h.str||'')+'" style="width:100%;"></div>' +
+          '<input class="hireling-str" type="number" placeholder="" value="'+escapeHtml(h.str||'')+'" style="width:100%;"></div>' +
         '<div><label style="font-size:11px;color:var(--muted);">DEX</label>' +
-          '<input class="hireling-dex" type="number" placeholder="--" value="'+escapeHtml(h.dex||'')+'" style="width:100%;"></div>' +
+          '<input class="hireling-dex" type="number" placeholder="" value="'+escapeHtml(h.dex||'')+'" style="width:100%;"></div>' +
         '<div><label style="font-size:11px;color:var(--muted);">CON</label>' +
-          '<input class="hireling-con" type="number" placeholder="--" value="'+escapeHtml(h.con||'')+'" style="width:100%;"></div>' +
+          '<input class="hireling-con" type="number" placeholder="" value="'+escapeHtml(h.con||'')+'" style="width:100%;"></div>' +
         '<div><label style="font-size:11px;color:var(--muted);">INT</label>' +
-          '<input class="hireling-int" type="number" placeholder="--" value="'+escapeHtml(h.int||'')+'" style="width:100%;"></div>' +
+          '<input class="hireling-int" type="number" placeholder="" value="'+escapeHtml(h.int||'')+'" style="width:100%;"></div>' +
         '<div><label style="font-size:11px;color:var(--muted);">WIS</label>' +
-          '<input class="hireling-wis" type="number" placeholder="--" value="'+escapeHtml(h.wis||'')+'" style="width:100%;"></div>' +
+          '<input class="hireling-wis" type="number" placeholder="" value="'+escapeHtml(h.wis||'')+'" style="width:100%;"></div>' +
         '<div><label style="font-size:11px;color:var(--muted);">CHA</label>' +
-          '<input class="hireling-cha" type="number" placeholder="--" value="'+escapeHtml(h.cha||'')+'" style="width:100%;"></div>' +
+          '<input class="hireling-cha" type="number" placeholder="" value="'+escapeHtml(h.cha||'')+'" style="width:100%;"></div>' +
         '<div><label style="font-size:11px;color:var(--muted);">PER</label>' +
-          '<input class="hireling-per" type="number" placeholder="--" value="'+escapeHtml(h.per||'')+'" style="width:100%;"></div>' +
+          '<input class="hireling-per" type="number" placeholder="" value="'+escapeHtml(h.per||'')+'" style="width:100%;"></div>' +
         '<div><label style="font-size:11px;color:var(--muted);">COM</label>' +
-          '<input class="hireling-com" type="number" placeholder="--" value="'+escapeHtml(h.com||'')+'" style="width:100%;"></div>' +
+          '<input class="hireling-com" type="number" placeholder="" value="'+escapeHtml(h.com||'')+'" style="width:100%;"></div>' +
       '</div>' +
       '<label style="font-size:11px;color:var(--muted);display:block;margin-bottom:2px;">Notes</label>' +
       '<textarea class="hireling-notes" placeholder="" style="width:100%;min-height:60px;resize:vertical;overflow-y:hidden;">'+escapeHtml(h.notes||'')+'</textarea>' +
@@ -4431,7 +4431,7 @@ function makeCompanionNode(c, onChange){
   el.innerHTML =
     '<div class="fol-rail"></div>' +
     '<div class="fol-r1">' +
-      '<input class="companion-name" placeholder="e.g., Whiskers" value="'+escapeHtml(c.name||'')+'">' +
+      '<input class="companion-name" placeholder="" value="'+escapeHtml(c.name||'')+'">' +
       '<select class="companion-status">' +
         '<option value="Active"'+((c.status||'Active')==='Active'?' selected':'')+'>Active</option>' +
         '<option value="Retired"'+((c.status||'')==='Retired'?' selected':'')+'>Retired</option>' +
@@ -4451,37 +4451,37 @@ function makeCompanionNode(c, onChange){
         '<option value="Mount"'+((c.bond||'')==='Mount'?' selected':'')+'>Mount</option>' +
         '<option value="Vehicle"'+((c.bond||'')==='Vehicle'?' selected':'')+'>Vehicle</option>' +
       '</select></span>' +
-      '<span class="fol-stat">hd<input class="companion-hd" placeholder="e.g., 2+2" value="'+escapeHtml(c.hd||'')+'"></span>' +
-      '<span class="fol-stat">hp<input class="companion-hp" type="number" placeholder="--" value="'+escapeHtml(c.hp||'')+'"></span>' +
-      '<span class="fol-stat">ac<input class="companion-ac" type="number" placeholder="--" value="'+escapeHtml(c.ac||'')+'"></span>' +
-      '<span class="fol-stat">loyalty<input class="companion-loyalty" type="number" placeholder="--" value="'+escapeHtml(c.loyalty||'')+'"></span>' +
+      '<span class="fol-stat">hd<input class="companion-hd" placeholder="" value="'+escapeHtml(c.hd||'')+'"></span>' +
+      '<span class="fol-stat">hp<input class="companion-hp" type="number" placeholder="" value="'+escapeHtml(c.hp||'')+'"></span>' +
+      '<span class="fol-stat">ac<input class="companion-ac" type="number" placeholder="" value="'+escapeHtml(c.ac||'')+'"></span>' +
+      '<span class="fol-stat">loyalty<input class="companion-loyalty" type="number" placeholder="" value="'+escapeHtml(c.loyalty||'')+'"></span>' +
     '</div>' +
     '<div class="companion-details" style="display:none;margin-top:8px;">' +
       '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px;">' +
         '<div><label style="font-size:11px;color:var(--muted);">Species</label>' +
-          '<input class="companion-species" placeholder="e.g., Wolf, Hawk" value="'+escapeHtml(c.species||'')+'" style="width:100%;"></div>' +
+          '<input class="companion-species" placeholder="" value="'+escapeHtml(c.species||'')+'" style="width:100%;"></div>' +
         '<div><label style="font-size:11px;color:var(--muted);">THAC0</label>' +
-          '<input class="companion-thac0" type="number" placeholder="--" value="'+escapeHtml(c.thac0||'')+'" style="width:100%;"></div>' +
+          '<input class="companion-thac0" type="number" placeholder="" value="'+escapeHtml(c.thac0||'')+'" style="width:100%;"></div>' +
         '<div><label style="font-size:11px;color:var(--muted);">Attacks</label>' +
-          '<input class="companion-attacks" placeholder="e.g., 1d6/1d6" value="'+escapeHtml(c.attacks||'')+'" style="width:100%;"></div>' +
+          '<input class="companion-attacks" placeholder="" value="'+escapeHtml(c.attacks||'')+'" style="width:100%;"></div>' +
         '<div><label style="font-size:11px;color:var(--muted);">Alignment</label>' +
           alignmentSelectHTML('companion-alignment', c.alignment) + '</div>' +
         '<div><label style="font-size:11px;color:var(--muted);">STR</label>' +
-          '<input class="companion-str" type="number" placeholder="--" value="'+escapeHtml(c.str||'')+'" style="width:100%;"></div>' +
+          '<input class="companion-str" type="number" placeholder="" value="'+escapeHtml(c.str||'')+'" style="width:100%;"></div>' +
         '<div><label style="font-size:11px;color:var(--muted);">DEX</label>' +
-          '<input class="companion-dex" type="number" placeholder="--" value="'+escapeHtml(c.dex||'')+'" style="width:100%;"></div>' +
+          '<input class="companion-dex" type="number" placeholder="" value="'+escapeHtml(c.dex||'')+'" style="width:100%;"></div>' +
         '<div><label style="font-size:11px;color:var(--muted);">CON</label>' +
-          '<input class="companion-con" type="number" placeholder="--" value="'+escapeHtml(c.con||'')+'" style="width:100%;"></div>' +
+          '<input class="companion-con" type="number" placeholder="" value="'+escapeHtml(c.con||'')+'" style="width:100%;"></div>' +
         '<div><label style="font-size:11px;color:var(--muted);">INT</label>' +
-          '<input class="companion-int" type="number" placeholder="--" value="'+escapeHtml(c.int||'')+'" style="width:100%;"></div>' +
+          '<input class="companion-int" type="number" placeholder="" value="'+escapeHtml(c.int||'')+'" style="width:100%;"></div>' +
         '<div><label style="font-size:11px;color:var(--muted);">WIS</label>' +
-          '<input class="companion-wis" type="number" placeholder="--" value="'+escapeHtml(c.wis||'')+'" style="width:100%;"></div>' +
+          '<input class="companion-wis" type="number" placeholder="" value="'+escapeHtml(c.wis||'')+'" style="width:100%;"></div>' +
         '<div><label style="font-size:11px;color:var(--muted);">CHA</label>' +
-          '<input class="companion-cha" type="number" placeholder="--" value="'+escapeHtml(c.cha||'')+'" style="width:100%;"></div>' +
+          '<input class="companion-cha" type="number" placeholder="" value="'+escapeHtml(c.cha||'')+'" style="width:100%;"></div>' +
         '<div><label style="font-size:11px;color:var(--muted);">PER</label>' +
-          '<input class="companion-per" type="number" placeholder="--" value="'+escapeHtml(c.per||'')+'" style="width:100%;"></div>' +
+          '<input class="companion-per" type="number" placeholder="" value="'+escapeHtml(c.per||'')+'" style="width:100%;"></div>' +
         '<div><label style="font-size:11px;color:var(--muted);">COM</label>' +
-          '<input class="companion-com" type="number" placeholder="--" value="'+escapeHtml(c.com||'')+'" style="width:100%;"></div>' +
+          '<input class="companion-com" type="number" placeholder="" value="'+escapeHtml(c.com||'')+'" style="width:100%;"></div>' +
       '</div>' +
       // Is Mount is deliberately INDEPENDENT of Bond Type. Bond records what the
       // creature IS -- familiar, animal companion, follower. Is Mount records
@@ -4496,9 +4496,9 @@ function makeCompanionNode(c, onChange){
       '</div>' +
       '<div class="companion-mount-fields" style="display:'+(c.isMount?'grid':'none')+';grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:8px;">' +
         '<div><label style="font-size:11px;color:var(--muted);">Movement</label>' +
-          '<input class="companion-movement" placeholder="e.g., 18" value="'+escapeHtml(c.movement||'')+'" style="width:100%;"></div>' +
+          '<input class="companion-movement" placeholder="" value="'+escapeHtml(c.movement||'')+'" style="width:100%;"></div>' +
         '<div><label style="font-size:11px;color:var(--muted);">Capacity</label>' +
-          '<input class="companion-capacity" placeholder="e.g., 220 lbs" value="'+escapeHtml(c.capacity||'')+'" style="width:100%;"></div>' +
+          '<input class="companion-capacity" placeholder="" value="'+escapeHtml(c.capacity||'')+'" style="width:100%;"></div>' +
       '</div>' +
       '<label style="font-size:11px;color:var(--muted);display:block;margin-bottom:2px;">Special Abilities</label>' +
       '<textarea class="companion-abilities" placeholder="" style="width:100%;min-height:60px;resize:vertical;overflow-y:hidden;">'+escapeHtml(c.abilities||'')+'</textarea>' +
@@ -4945,7 +4945,7 @@ function makeWeaponNode(data={}, onChange){
       wpnField('Weight (lbs)', 80,
         '<input class="weight" type="number" step="0.1" placeholder="" value="'+escapeHtml(data.weight||'')+'" style="width:80px;text-align:center;">') +
       wpnField('Damage Type', 100,
-      '<input class="damage-type" placeholder="B, P, S" value="'+escapeHtml(data.damageType||'')+'" style="width:100px;text-align:center;" title="' +
+      '<input class="damage-type" placeholder="" value="'+escapeHtml(data.damageType||'')+'" style="width:100px;text-align:center;" title="' +
         'Bludgeoning, Piercing or Slashing (PHB Table 44).&#10;' +
         'Some weapons carry two, e.g. P/S for a halberd.&#10;' +
         'Filled from the weapon list when you pick a Type, if left blank.">') +
@@ -5024,7 +5024,7 @@ function makeWeaponNode(data={}, onChange){
             'This is what lets the weapon harm a creature injured only by magical&#10;' +
             '  weapons, and it lowers the speed factor by 1 per plus.&#10;' +
             'Hit and damage fall back to this when left blank.">Magic' +
-            '<input class="magic-bonus" type="number" placeholder="0" value="'+escapeHtml(data.magicBonus||'')+'">' +
+            '<input class="magic-bonus" type="number" placeholder="" value="'+escapeHtml(data.magicBonus||'')+'">' +
           '</label>' +
           '<label title="' +
             'To-hit bonus granted by this weapon.&#10;' +
@@ -5063,7 +5063,7 @@ function makeWeaponNode(data={}, onChange){
       // Fixed width, not flex:1. As the only flexing item on the row it took
       // every spare pixel, so "70/140/210" sat in a field wide enough for a
       // sentence. Trailing empty space reads better than a stretched input.
-      '<input class="weapon-range" value="'+escapeHtml(data.range||'')+'" placeholder="e.g. 50/100/150" style="width:160px;text-align:center;" title="' +
+      '<input class="weapon-range" value="'+escapeHtml(data.range||'')+'" placeholder="" style="width:160px;text-align:center;" title="' +
         'Short / medium / long range in yards, for missile weapons.&#10;' +
         'Filled from PHB Table 45 when you pick a Type, if left blank.&#10;' +
         'Bows and slings carry their flight-arrow / bullet ranges; sheaf&#10;' +
@@ -5832,7 +5832,7 @@ function makeAmmunitionNode(data={}, onChange){
     '</div>' +
     // Row 2: the name alone, full card width, so it never truncates.
     '<div class="row2">' +
-      '<input class="title" placeholder="e.g., Arrows, Bolts" value="'+escapeHtml(data.name||'')+'" style="flex:0 0 auto;min-width:0;">' +
+      '<input class="title" placeholder="" value="'+escapeHtml(data.name||'')+'" style="flex:0 0 auto;min-width:0;">' +
 	  // Reference only, from core_ammo.json. NOT applied to any calculation:
       // an ammunition card has no link to a weapon card -- the data says
       // "Bow (any)", a category rather than a weapon, and a character may carry
@@ -5897,7 +5897,7 @@ function makeAmmunitionNode(data={}, onChange){
             'The PHB does not say whether an enchanted arrow and an enchanted bow&#10;' +
             '  stack. That is a table ruling, so the sheet reports this bonus and&#10;' +
             '  leaves the combination to you and your DM.">Magic' +
-            '<input class="ammo-magic-bonus" type="number" placeholder="0" value="'+escapeHtml(data.magicBonus||'')+'">' +
+            '<input class="ammo-magic-bonus" type="number" placeholder="" value="'+escapeHtml(data.magicBonus||'')+'">' +
           '</label>' +
           '<label title="' +
             'To-hit bonus granted by this ammunition.&#10;' +
@@ -11974,7 +11974,7 @@ function makeConditionNode(data = {}, onChange) {
   const hpLossField = canLoseHP ?
     '<div style="margin-top:4px;font-size:11px;">' +
       '<label style="color:var(--muted);">HP Loss/Round: </label>' +
-      '<input class="hp-loss-input" type="number" min="0" value="' + hpLoss + '" style="width:50px;padding:2px 4px;text-align:center;background:var(--input-bg);color:var(--text);border:1px solid var(--border);border-radius:4px;" placeholder="0">' +
+      '<input class="hp-loss-input" type="number" min="0" value="' + hpLoss + '" style="width:50px;padding:2px 4px;text-align:center;background:var(--input-bg);color:var(--text);border:1px solid var(--border);border-radius:4px;" placeholder="">' +
     '</div>'
     : '';
   
@@ -12229,7 +12229,7 @@ function addConditionDialog(root, tab) {
         conditionOptions +
       '</select>' +
       '<label style="display:block;margin-bottom:4px;font-size:12px;color:var(--muted);">Duration (rounds)</label>' +
-      '<input type="text" id="duration-input" placeholder="e.g., 5 or leave blank" style="width:100%;margin-bottom:12px;padding:6px;border-radius:6px;background:#1a1d29;color:var(--text);border:1px solid var(--border);" />' +
+      '<input type="text" id="duration-input" placeholder="" style="width:100%;margin-bottom:12px;padding:6px;border-radius:6px;background:#1a1d29;color:var(--text);border:1px solid var(--border);" />' +
       '<div style="text-align:right;display:flex;gap:8px;justify-content:flex-end;">' +
         '<button id="cancel-condition" class="ghost">Cancel</button>' +
         '<button id="add-condition-btn">Add</button>' +
@@ -12885,20 +12885,20 @@ function makeSessionLogEntry(data = {}, onChange) {
       <div style="display:flex;gap:8px;margin-bottom:8px;">
         <div style="flex:1;">
           <label style="font-size:11px;color:var(--muted);">Date</label>
-          <input class="entry-date" type="text" value="${escapeHtml(data.date || '')}" style="width:100%;" placeholder="e.g., Jan 15, 2025">
+          <input class="entry-date" type="text" value="${escapeHtml(data.date || '')}" style="width:100%;" placeholder="">
         </div>
         <div style="flex:1;">
           <label style="font-size:11px;color:var(--muted);">XP Gained</label>
-          <input class="entry-xp" type="text" value="${escapeHtml(data.xp || '')}" style="width:100%;" placeholder="e.g., 1000">
+          <input class="entry-xp" type="text" value="${escapeHtml(data.xp || '')}" style="width:100%;" placeholder="">
         </div>
       </div>
       <div style="margin-bottom:8px;">
         <label style="font-size:11px;color:var(--muted);">Events</label>
-        <textarea class="entry-events" style="width:100%;min-height:60px;resize:vertical;" placeholder="What happened this session?">${escapeHtml(data.events || '')}</textarea>
+        <textarea class="entry-events" style="width:100%;min-height:60px;resize:vertical;" placeholder="">${escapeHtml(data.events || '')}</textarea>
       </div>
       <div style="margin-bottom:8px;">
         <label style="font-size:11px;color:var(--muted);">Loot</label>
-        <textarea class="entry-loot" style="width:100%;min-height:60px;resize:vertical;" placeholder="What treasure was found?">${escapeHtml(data.loot || '')}</textarea>
+        <textarea class="entry-loot" style="width:100%;min-height:60px;resize:vertical;" placeholder="">${escapeHtml(data.loot || '')}</textarea>
       </div>
       <div style="display:flex;gap:8px;justify-content:flex-end;">
         <button class="save-entry">Save</button>
@@ -12990,7 +12990,7 @@ function makeQuestJournalEntry(data = {}, onChange) {
       <div style="display:flex;gap:8px;margin-bottom:8px;">
         <div style="flex:2;">
           <label style="font-size:11px;color:var(--muted);">Quest Name</label>
-          <input class="entry-name" type="text" value="${escapeHtml(data.name || '')}" style="width:100%;" placeholder="Quest title">
+          <input class="entry-name" type="text" value="${escapeHtml(data.name || '')}" style="width:100%;" placeholder="">
         </div>
         <div style="flex:1;">
           <label style="font-size:11px;color:var(--muted);">Status</label>
@@ -13002,15 +13002,15 @@ function makeQuestJournalEntry(data = {}, onChange) {
       </div>
       <div style="margin-bottom:8px;">
         <label style="font-size:11px;color:var(--muted);">Objective</label>
-        <input class="entry-objective" type="text" value="${escapeHtml(data.objective || '')}" style="width:100%;" placeholder="What needs to be done?">
+        <input class="entry-objective" type="text" value="${escapeHtml(data.objective || '')}" style="width:100%;" placeholder="">
       </div>
       <div style="margin-bottom:8px;">
         <label style="font-size:11px;color:var(--muted);">Reward</label>
-        <input class="entry-reward" type="text" value="${escapeHtml(data.reward || '')}" style="width:100%;" placeholder="What's the reward?">
+        <input class="entry-reward" type="text" value="${escapeHtml(data.reward || '')}" style="width:100%;" placeholder="">
       </div>
       <div style="margin-bottom:8px;">
         <label style="font-size:11px;color:var(--muted);">Notes</label>
-        <textarea class="entry-notes" style="width:100%;min-height:60px;resize:vertical;" placeholder="Additional details...">${escapeHtml(data.notes || '')}</textarea>
+        <textarea class="entry-notes" style="width:100%;min-height:60px;resize:vertical;" placeholder="">${escapeHtml(data.notes || '')}</textarea>
       </div>
       <div style="display:flex;gap:8px;justify-content:flex-end;">
         <button class="save-entry">Save</button>
@@ -13100,7 +13100,7 @@ function makeNPCEntry(data = {}, onChange) {
       <div style="display:flex;gap:8px;margin-bottom:8px;">
         <div style="flex:2;">
           <label style="font-size:11px;color:var(--muted);">NPC Name</label>
-          <input class="entry-name" type="text" value="${escapeHtml(data.name || '')}" style="width:100%;" placeholder="Character name">
+          <input class="entry-name" type="text" value="${escapeHtml(data.name || '')}" style="width:100%;" placeholder="">
         </div>
         <div style="flex:1;">
           <label style="font-size:11px;color:var(--muted);">Type</label>
@@ -13113,7 +13113,7 @@ function makeNPCEntry(data = {}, onChange) {
       </div>
       <div style="margin-bottom:8px;">
         <label style="font-size:11px;color:var(--muted);">Relationship / Notes</label>
-        <textarea class="entry-relationship" style="width:100%;min-height:60px;resize:vertical;" placeholder="How do you know them? What's your relationship?">${escapeHtml(data.relationship || '')}</textarea>
+        <textarea class="entry-relationship" style="width:100%;min-height:60px;resize:vertical;" placeholder="">${escapeHtml(data.relationship || '')}</textarea>
       </div>
       <div style="display:flex;gap:8px;justify-content:flex-end;">
         <button class="save-entry">Save</button>
@@ -13199,15 +13199,15 @@ function makeLocationEntry(data = {}, onChange) {
     el.innerHTML = `
       <div style="margin-bottom:8px;">
         <label style="font-size:11px;color:var(--muted);">Location Name</label>
-        <input class="entry-name" type="text" value="${escapeHtml(data.name || '')}" style="width:100%;" placeholder="Place name">
+        <input class="entry-name" type="text" value="${escapeHtml(data.name || '')}" style="width:100%;" placeholder="">
       </div>
       <div style="margin-bottom:8px;">
         <label style="font-size:11px;color:var(--muted);">Description</label>
-        <input class="entry-description" type="text" value="${escapeHtml(data.description || '')}" style="width:100%;" placeholder="Brief description">
+        <input class="entry-description" type="text" value="${escapeHtml(data.description || '')}" style="width:100%;" placeholder="">
       </div>
       <div style="margin-bottom:8px;">
         <label style="font-size:11px;color:var(--muted);">Key Details</label>
-        <textarea class="entry-details" style="width:100%;min-height:60px;resize:vertical;" placeholder="Important information, NPCs, dangers, etc.">${escapeHtml(data.details || '')}</textarea>
+        <textarea class="entry-details" style="width:100%;min-height:60px;resize:vertical;" placeholder="">${escapeHtml(data.details || '')}</textarea>
       </div>
       <div style="display:flex;gap:8px;justify-content:flex-end;">
         <button class="save-entry">Save</button>
@@ -13287,11 +13287,11 @@ function makeCharacterJournalEntry(data = {}, onChange) {
     el.innerHTML = `
       <div style="margin-bottom:8px;">
         <label style="font-size:11px;color:var(--muted);">Entry Title / Date</label>
-        <input class="entry-title" type="text" value="${escapeHtml(data.title || '')}" style="width:100%;" placeholder="e.g., 'Reflections on our Quest' or 'Jan 15, 2025'">
+        <input class="entry-title" type="text" value="${escapeHtml(data.title || '')}" style="width:100%;" placeholder="">
       </div>
       <div style="margin-bottom:8px;">
         <label style="font-size:11px;color:var(--muted);">Journal Entry</label>
-        <textarea class="entry-content" style="width:100%;min-height:80px;resize:vertical;" placeholder="Your character's thoughts, feelings, goals...">${escapeHtml(data.content || '')}</textarea>
+        <textarea class="entry-content" style="width:100%;min-height:80px;resize:vertical;" placeholder="">${escapeHtml(data.content || '')}</textarea>
       </div>
       <div style="display:flex;gap:8px;justify-content:flex-end;">
         <button class="save-entry">Save</button>

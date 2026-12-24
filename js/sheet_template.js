@@ -50,14 +50,14 @@ const SHEET_HTML = `
 		  <div class="row" style="margin-top:8px">
             <div class="col" style="flex:1 1 100%;">
               <label>Title</label>
-              <input data-field="title" type="text" placeholder="e.g. Frostbane, Warden of the Pass" title="Honorifics and epithets earned in play. Comma-separate several — a character may collect titles from different peoples. Kept SEPARATE from Name on purpose: Name is the save key and the export filename, so a title appended there would change where the character is stored.">
+              <input data-field="title" type="text" placeholder="" title="Honorifics and epithets earned in play. Comma-separate several — a character may collect titles from different peoples. Kept SEPARATE from Name on purpose: Name is the save key and the export filename, so a title appended there would change where the character is stored.">
             </div>
           </div>
 	      <div class="row" style="margin-top:8px">
           <div class="col"><label>Race</label><input data-field="race" type="text" list="race-options" autocomplete="off" title="The six player races. Subraces such as Grey Elf or Deep Gnome are fine — they resolve to their base race. Anything unrecognised is flagged, not blocked."></div>
               <div class="col">
               <label>Gender</label>
-              <input data-field="gender" type="text" placeholder="Enter gender">
+              <input data-field="gender" type="text" placeholder="">
             </div>
             <div class="col">
               <label>Alignment</label>
@@ -415,41 +415,41 @@ const SHEET_HTML = `
             <div class="row" style="margin-top:8px">
               <div class="col">
                 <label>Armor Restrictions</label>
-                <input data-field="sp_restrict_armor" type="text" placeholder="e.g. No metal armor; wooden shields only" title="PHBR3 p.19. Sample limits: may not wear non-metal armor, metal armor, magical armor, or any armor; may not use shields, or certain types; may only wear armor made by priests of the same faith.">
+                <input data-field="sp_restrict_armor" type="text" placeholder="" title="PHBR3 p.19. Sample limits: may not wear non-metal armor, metal armor, magical armor, or any armor; may not use shields, or certain types; may only wear armor made by priests of the same faith.">
               </div>
               <div class="col">
                 <label>Weapon Restrictions</label>
-                <input data-field="sp_restrict_weapons" type="text" placeholder="e.g. Blunt weapons only; sickle preferred" title="PHBR3 p.21. A priesthood may permit only one category of weapon, forbid one, or forbid weapons entirely. Limiting a god of Death's priests to sickle-like weapons is the book's own example.">
+                <input data-field="sp_restrict_weapons" type="text" placeholder="" title="PHBR3 p.21. A priesthood may permit only one category of weapon, forbid one, or forbid weapons entirely. Limiting a god of Death's priests to sickle-like weapons is the book's own example.">
               </div>
             </div>
             <div class="row" style="margin-top:8px">
               <div class="col">
                 <label>Clothing &amp; Vestments</label>
-                <input data-field="sp_restrict_clothing" type="text" placeholder="e.g. Vestments whenever in public; no knotted hems" title="PHBR3 p.20. Distinctive costume proclaiming the priest's status, worn during official functions or during all waking hours. May forbid certain garments, or require parts of the body concealed.">
+                <input data-field="sp_restrict_clothing" type="text" placeholder="" title="PHBR3 p.20. Distinctive costume proclaiming the priest's status, worn during official functions or during all waking hours. May forbid certain garments, or require parts of the body concealed.">
               </div>
               <div class="col">
                 <label>Celibacy &amp; Chastity</label>
-                <input data-field="sp_restrict_celibacy" type="text" placeholder="e.g. Chaste except during planting season" title="PHBR3 pp.19-20. CELIBACY is the older sense -- remaining unmarried. CHASTITY is abstaining from sexual relations. A priest may be required to be either, both, or neither.">
+                <input data-field="sp_restrict_celibacy" type="text" placeholder="" title="PHBR3 pp.19-20. CELIBACY is the older sense -- remaining unmarried. CHASTITY is abstaining from sexual relations. A priest may be required to be either, both, or neither.">
               </div>
             </div>
             <div class="row" style="margin-top:8px">
               <div class="col">
                 <label>Diet &amp; Contamination</label>
-                <input data-field="sp_restrict_diet" type="text" placeholder="e.g. Vegetarian; may not touch iron" title="PHBR3 p.20. Items or substances held unholy, unclean or taboo -- specific animals or whole classes, blood, gems, iron, plants, water from particular sources. Contact requires rituals of purification.">
+                <input data-field="sp_restrict_diet" type="text" placeholder="" title="PHBR3 p.20. Items or substances held unholy, unclean or taboo -- specific animals or whole classes, blood, gems, iron, plants, water from particular sources. Contact requires rituals of purification.">
               </div>
               <div class="col">
                 <label>Magical Items</label>
-                <input data-field="sp_restrict_items" type="text" placeholder="e.g. Only items made by the order" title="PHBR3 p.21. Beyond the ordinary priest limits, a priesthood may permit only magical items made by priests of the order, or forbid magical items entirely.">
+                <input data-field="sp_restrict_items" type="text" placeholder="" title="PHBR3 p.21. Beyond the ordinary priest limits, a priesthood may permit only magical items made by priests of the order, or forbid magical items entirely.">
               </div>
             </div>
             <div class="row" style="margin-top:8px">
               <div class="col">
                 <label>Mutilation</label>
-                <input data-field="sp_restrict_mutilation" type="text" placeholder="e.g. Ritually blinded at initiation" title="PHBR3 p.21. A sacrifice of mutilation demanded of the priesthood -- most common among evil faiths, but possible in any. Usually compensated with an extra granted power.">
+                <input data-field="sp_restrict_mutilation" type="text" placeholder="" title="PHBR3 p.21. A sacrifice of mutilation demanded of the priesthood -- most common among evil faiths, but possible in any. Usually compensated with an extra granted power.">
               </div>
               <div class="col">
                 <label>Other Restrictions</label>
-                <input data-field="sp_restrictions" type="text" placeholder="e.g. Must always travel on foot" title="Anything the categories above do not cover. Duties, rights and vows all belong here.">
+                <input data-field="sp_restrictions" type="text" placeholder="" title="Anything the categories above do not cover. Duties, rights and vows all belong here.">
               </div>
             </div>
             </details>
@@ -556,15 +556,15 @@ const SHEET_HTML = `
             <div class="row" style="margin-top:8px;padding:8px;background:rgba(0,0,0,0.1);border-radius:var(--radius);">
               <div class="col" style="flex:2;">
                 <label>Original Class</label>
-                <input data-field="dc_original_class" type="text" placeholder="e.g., Fighter">
+                <input data-field="dc_original_class" type="text" placeholder="">
               </div>
               <div class="col" style="flex:1;">
                 <label>Original Level</label>
-                <input data-field="dc_original_level" type="number" min="1" placeholder="1">
+                <input data-field="dc_original_level" type="number" min="1" placeholder="">
               </div>
               <div class="col" style="flex:2;">
                 <label>New Class</label>
-                <input data-field="dc_new_class" type="text" placeholder="e.g., Mage">
+                <input data-field="dc_new_class" type="text" placeholder="">
               </div>
               <div class="col" style="flex:1;">
                 <label>New Level</label>
@@ -623,7 +623,7 @@ const SHEET_HTML = `
 			</div>
 			<div class="col">
 			  <label>Attacks/Round Override</label>
-			  <input data-field="attacks_per_round_manual" type="text" placeholder="auto" title="Leave blank to use the derived value. Set this for weapon specialization, haste, or anything the class tables do not cover.">
+			  <input data-field="attacks_per_round_manual" type="text" placeholder="" title="Leave blank to use the derived value. Set this for weapon specialization, haste, or anything the class tables do not cover.">
 			</div>
 			<div class="col"></div>
 		  </div>
@@ -648,14 +648,14 @@ const SHEET_HTML = `
 			<div class="col">
 			  <label>Damage Taken</label>
 			  <div style="display:flex;gap:4px;align-items:center;">
-			    <input data-field="damage_taken" type="number" placeholder="0" min="0" style="flex:1;">
+			    <input data-field="damage_taken" type="number" placeholder="" min="0" style="flex:1;">
 			    <button class="clear-damage" style="padding:4px 8px;font-size:11px;">Clear</button>
 			  </div>
 			</div>
 			<div class="col"><label>Current HP</label><input data-field="current_hp" type="text" readonly style="font-weight:bold;"></div>
 		  </div>
 		  <div class="row" style="margin-top:8px">
-			<div class="col"><label>Manual AC Adj.</label><input data-field="ac_manual" type="number" placeholder="0"></div>
+			<div class="col"><label>Manual AC Adj.</label><input data-field="ac_manual" type="number" placeholder=""></div>
 			<div class="col"><label>Surprise Adj.</label><input data-field="reaction_adj_combat" type="text" readonly title="Dexterity Reaction Adjustment (PHB Table 2).&#10;&#10;PHB Ch.1: &quot;Reaction Adjustment modifies the die roll to see if a character is surprised when he unexpectedly encounters NPCs. The more positive the modifier, the less likely the character is to be surprised.&quot;&#10;&#10;Surprise is 1d10 per side, and a 1, 2 or 3 means surprised (PHB Ch.11). A plus to your roll reduces the odds you are surprised; a minus increases them.&#10;&#10;Your DM may apply further modifiers for race, class, cleverness and situation. Your racial Surprise Bonus, if you have one, penalises your OPPONENTS' rolls instead and is listed with your racial abilities."></div>
 			<div class="col"></div>
 		  </div>
@@ -681,7 +681,7 @@ const SHEET_HTML = `
 			</div>
 			<div class="col">
 			  <label>Hit Dice Override</label>
-			  <input data-field="hit_dice_manual" type="text" placeholder="auto" title="Leave blank to use the derived value. Set this for homebrew classes or anything the class tables do not cover.">
+			  <input data-field="hit_dice_manual" type="text" placeholder="" title="Leave blank to use the derived value. Set this for homebrew classes or anything the class tables do not cover.">
 			</div>
 			<div class="col"></div>
 		  </div>
@@ -689,11 +689,11 @@ const SHEET_HTML = `
 		  <div class="row" style="margin-top:8px">
 			<div class="col">
 			  <label>Starting CON</label>
-			  <input data-field="con_initial" type="number" min="1" max="25" placeholder="—" title="Your Constitution score at the START of your career. PHB p.21: this is the absolute limit on the number of times you can be raised or resurrected. Magic that restores lost Constitution does NOT restore revivals, so this number should never change once set.">
+			  <input data-field="con_initial" type="number" min="1" max="25" placeholder="" title="Your Constitution score at the START of your career. PHB p.21: this is the absolute limit on the number of times you can be raised or resurrected. Magic that restores lost Constitution does NOT restore revivals, so this number should never change once set.">
 			</div>
 			<div class="col">
 			  <label>Deaths to Date</label>
-			  <input data-field="deaths_to_date" type="number" min="0" placeholder="0" title="Times you have been successfully raised or resurrected. Each one permanently costs 1 point of Constitution.">
+			  <input data-field="deaths_to_date" type="number" min="0" placeholder="" title="Times you have been successfully raised or resurrected. Each one permanently costs 1 point of Constitution.">
 			</div>
 			<div class="col">
 			  <label>Revivals Left</label>
@@ -834,7 +834,7 @@ const SHEET_HTML = `
             </div>
             <div class="col">
               <label>Exceptional STR (warriors only)</label>
-              <input data-field="str_exceptional" type="text" placeholder="01-00">
+              <input data-field="str_exceptional" type="text" placeholder="">
               <div class="str-exceptional-note" style="display:none;margin-top:4px;font-size:11px;line-height:1.35;color:var(--muted);"></div>
             </div>
           </div>
@@ -997,7 +997,7 @@ const SHEET_HTML = `
           <div class="language-browser-content" style="display:none;">
             <!-- Search and Filters -->
             <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
-              <input class="language-search" type="text" placeholder="Search languages..." style="flex:1;min-width:200px;">
+              <input class="language-search" type="text" placeholder="" style="flex:1;min-width:200px;">
               <select class="language-rarity-filter" style="width:150px;">
                 <option value="">All Rarities</option>
                 <option value="Common">Common</option>
@@ -1044,7 +1044,7 @@ const SHEET_HTML = `
           <div class="weapon-browser-content" style="display:none;">
             <!-- Search and Filters -->
             <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
-              <input class="weapon-search" type="text" placeholder="Search weapons..." style="flex:1;min-width:200px;">
+              <input class="weapon-search" type="text" placeholder="" style="flex:1;min-width:200px;">
               <select class="weapon-category-filter" style="width:150px;">
                 <option value="">All Categories</option>
                 <option value="Melee">Melee</option>
@@ -1269,7 +1269,7 @@ const SHEET_HTML = `
           <div class="nwp-browser-content" style="display:none;">
             <!-- Search and Filters -->
             <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
-              <input class="nwp-search" type="text" placeholder="Search proficiencies..." style="flex:1;min-width:200px;">
+              <input class="nwp-search" type="text" placeholder="" style="flex:1;min-width:200px;">
               <select class="nwp-category-filter" style="width:150px;">
                 <option value="">All Categories</option>
                 <option value="General">General</option>
@@ -1349,7 +1349,7 @@ const SHEET_HTML = `
             <div class="col">
               <label>Surrendered XP</label>
               <input data-field="druid_surrendered_xp" type="number" min="0"
-                     placeholder="on stepping down">
+                     placeholder="">
             </div>
           </div>
           <!-- Advisory campaign notes (single-in-the-world, level cap, etc.) -->
@@ -1730,7 +1730,7 @@ const SHEET_HTML = `
           <div class="spell-browser-content" style="display:none;">
             <!-- Search and Filters -->
             <div style="margin-bottom:8px;">
-              <input class="spell-search" type="text" placeholder="Search spells...">
+              <input class="spell-search" type="text" placeholder="">
             </div>
             <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center;">
               <select class="spell-level-filter" style="width:120px;">
@@ -1944,7 +1944,7 @@ const SHEET_HTML = `
 		  <div class="row">
 			<div class="col"><label>Base Movement</label><input data-field="movement_base" type="text" readonly></div>
 			<div class="col"><label>Current Movement</label><input data-field="movement_current" type="text" readonly></div>
-			<div class="col"><label>Flying (if applicable)</label><input data-field="movement_flying" type="number" min="0" placeholder="0"></div>
+			<div class="col"><label>Flying (if applicable)</label><input data-field="movement_flying" type="number" min="0" placeholder=""></div>
 		  </div>
 		  <div class="row" style="margin-top:8px">
 			<div class="col"><label>Swimming</label><input data-field="movement_swimming" type="text" readonly></div>
@@ -1984,7 +1984,7 @@ const SHEET_HTML = `
 		  <div class="equipment-browser-content" style="display:none;">
 			<!-- Search and Filters -->
 			<div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
-			  <input class="equipment-search" type="text" placeholder="Search equipment..." style="flex:1;min-width:200px;">
+			  <input class="equipment-search" type="text" placeholder="" style="flex:1;min-width:200px;">
 			  <select class="equipment-category-filter" style="width:150px;">
 				<option value="">All Categories</option>
 				<option value="Container">Container</option>
@@ -2125,7 +2125,7 @@ const SHEET_HTML = `
 		  <div class="weapon-inventory-browser-content" style="display:none;">
 			<!-- Search and Filters -->
 			<div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
-			  <input class="weapon-inventory-search" type="text" placeholder="Search weapons..." style="flex:1;min-width:200px;">
+			  <input class="weapon-inventory-search" type="text" placeholder="" style="flex:1;min-width:200px;">
 			  <select class="weapon-inventory-category-filter" style="width:120px;">
 				<option value="">All Categories</option>
 				<option value="Melee">Melee</option>
@@ -2185,7 +2185,7 @@ const SHEET_HTML = `
 		  <div class="ammunition-browser-content" style="display:none;">
 			<!-- Search and Filters -->
 			<div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
-			  <input class="ammunition-search" type="text" placeholder="Search ammunition..." style="flex:1;min-width:200px;">
+			  <input class="ammunition-search" type="text" placeholder="" style="flex:1;min-width:200px;">
 			  <select class="ammunition-type-filter" style="width:150px;">
 				<option value="">All Types</option>
 				<option value="Arrow">Arrow</option>
@@ -2239,7 +2239,7 @@ const SHEET_HTML = `
 		  <div class="armor-browser-content" style="display:none;">
 			<!-- Search and Filters -->
 			<div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
-			  <input class="armor-search" type="text" placeholder="Search armor..." style="flex:1;min-width:200px;">
+			  <input class="armor-search" type="text" placeholder="" style="flex:1;min-width:200px;">
 			  <select class="armor-type-filter" style="width:150px;">
 				<option value="">All Types</option>
 				<option value="None">None</option>
@@ -2301,7 +2301,7 @@ const SHEET_HTML = `
 
 		  <div class="magic-browser-content" style="display:none;">
 			<div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
-			  <input class="magic-search" type="text" placeholder="Search magical items..." style="flex:1;min-width:200px;">
+			  <input class="magic-search" type="text" placeholder="" style="flex:1;min-width:200px;">
 			  <select class="magic-group-filter" style="width:170px;">
 				<option value="">All Kinds</option>
 				<!-- Options generated by renderMagicBrowser from the displayGroup
@@ -2546,7 +2546,7 @@ const SHEET_HTML = `
 			  owned or hired. Chapter 6 gives animals no weight, so nothing here can go into equipment.
 			</p>
 			<div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
-			  <input class="animals-search ephemeral" type="text" placeholder="Search animals and transport..." style="flex:1;min-width:180px;">
+			  <input class="animals-search ephemeral" type="text" placeholder="" style="flex:1;min-width:180px;">
 			  <select class="animals-category-filter" style="width:150px;">
 				<option value="">All</option>
 				<option value="Animal">Animals</option>
@@ -2643,7 +2643,7 @@ const SHEET_HTML = `
 		  </div>
 		  <div class="list henchmen-list"></div>
 		  <label style="font-size:11px;color:var(--muted);display:block;margin:10px 0 2px;">Henchmen Notes</label>
-		  <textarea data-field="henchmen_notes" placeholder="Obligations owed, ransom terms, who answers to whom..." style="width:100%;min-height:60px;resize:vertical;"></textarea>
+		  <textarea data-field="henchmen_notes" placeholder="" style="width:100%;min-height:60px;resize:vertical;"></textarea>
 		</section>
 
         <!-- Followers & Hirelings -->
@@ -2797,7 +2797,7 @@ const SHEET_HTML = `
           <div style="margin-bottom:16px;">
             <h4 style="font-size:14px;margin-bottom:8px;">Custom Roll</h4>
             <div style="display:flex;gap:8px;align-items:center;">
-              <input class="custom-dice-input" type="text" placeholder="e.g., 2d6+3" style="width:150px;">
+              <input class="custom-dice-input" type="text" placeholder="" style="width:150px;">
               <button class="roll-custom-dice" style="padding:8px 16px;">Roll</button>
             </div>
             <div style="font-size:11px;color:var(--muted);margin-top:4px;">
@@ -2908,7 +2908,7 @@ const SHEET_HTML = `
                   </div>
                 </div>
                 <div style="display:flex;gap:12px;align-items:center;margin-left:auto;">
-                  <input type="number" class="thief-skill-modifier" placeholder="+/-" style="width:60px;padding:4px;text-align:center;" title="Situational modifier">
+                  <input type="number" class="thief-skill-modifier" placeholder="" style="width:60px;padding:4px;text-align:center;" title="Situational modifier">
                   <button class="roll-thief-skill" data-skill="thief_pickpockets" style="padding:6px 12px;white-space:nowrap;">Roll</button>
                   <div class="thief-skill-result" style="font-size:12px;font-weight:600;text-align:center;min-width:110px;"></div>
                 </div>
@@ -2924,7 +2924,7 @@ const SHEET_HTML = `
                   </div>
                 </div>
                 <div style="display:flex;gap:12px;align-items:center;margin-left:auto;">
-                  <input type="number" class="thief-skill-modifier" placeholder="+/-" style="width:60px;padding:4px;text-align:center;" title="Situational modifier">
+                  <input type="number" class="thief-skill-modifier" placeholder="" style="width:60px;padding:4px;text-align:center;" title="Situational modifier">
                   <button class="roll-thief-skill" data-skill="thief_openlocks" style="padding:6px 12px;white-space:nowrap;">Roll</button>
                   <div class="thief-skill-result" style="font-size:12px;font-weight:600;text-align:center;min-width:110px;"></div>
                 </div>
@@ -2940,7 +2940,7 @@ const SHEET_HTML = `
                   </div>
                 </div>
                 <div style="display:flex;gap:12px;align-items:center;margin-left:auto;">
-                  <input type="number" class="thief-skill-modifier" placeholder="+/-" style="width:60px;padding:4px;text-align:center;" title="Situational modifier">
+                  <input type="number" class="thief-skill-modifier" placeholder="" style="width:60px;padding:4px;text-align:center;" title="Situational modifier">
                   <button class="roll-thief-skill" data-skill="thief_traps" style="padding:6px 12px;white-space:nowrap;">Roll</button>
                   <div class="thief-skill-result" style="font-size:12px;font-weight:600;text-align:center;min-width:110px;"></div>
                 </div>
@@ -2956,7 +2956,7 @@ const SHEET_HTML = `
                   </div>
                 </div>
                 <div style="display:flex;gap:12px;align-items:center;margin-left:auto;">
-                  <input type="number" class="thief-skill-modifier" placeholder="+/-" style="width:60px;padding:4px;text-align:center;" title="Situational modifier">
+                  <input type="number" class="thief-skill-modifier" placeholder="" style="width:60px;padding:4px;text-align:center;" title="Situational modifier">
                   <button class="roll-thief-skill" data-skill="thief_movesilently" style="padding:6px 12px;white-space:nowrap;">Roll</button>
                   <div class="thief-skill-result" style="font-size:12px;font-weight:600;text-align:center;min-width:110px;"></div>
                 </div>
@@ -2972,7 +2972,7 @@ const SHEET_HTML = `
                   </div>
                 </div>
                 <div style="display:flex;gap:12px;align-items:center;margin-left:auto;">
-                  <input type="number" class="thief-skill-modifier" placeholder="+/-" style="width:60px;padding:4px;text-align:center;" title="Situational modifier">
+                  <input type="number" class="thief-skill-modifier" placeholder="" style="width:60px;padding:4px;text-align:center;" title="Situational modifier">
                   <button class="roll-thief-skill" data-skill="thief_hide" style="padding:6px 12px;white-space:nowrap;">Roll</button>
                   <div class="thief-skill-result" style="font-size:12px;font-weight:600;text-align:center;min-width:110px;"></div>
                 </div>
@@ -2988,7 +2988,7 @@ const SHEET_HTML = `
                   </div>
                 </div>
                 <div style="display:flex;gap:12px;align-items:center;margin-left:auto;">
-                  <input type="number" class="thief-skill-modifier" placeholder="+/-" style="width:60px;padding:4px;text-align:center;" title="Situational modifier">
+                  <input type="number" class="thief-skill-modifier" placeholder="" style="width:60px;padding:4px;text-align:center;" title="Situational modifier">
                   <button class="roll-thief-skill" data-skill="thief_detectnoise" style="padding:6px 12px;white-space:nowrap;">Roll</button>
                   <div class="thief-skill-result" style="font-size:12px;font-weight:600;text-align:center;min-width:110px;"></div>
                 </div>
@@ -3004,7 +3004,7 @@ const SHEET_HTML = `
                   </div>
                 </div>
                 <div style="display:flex;gap:12px;align-items:center;margin-left:auto;">
-                  <input type="number" class="thief-skill-modifier" placeholder="+/-" style="width:60px;padding:4px;text-align:center;" title="Situational modifier">
+                  <input type="number" class="thief-skill-modifier" placeholder="" style="width:60px;padding:4px;text-align:center;" title="Situational modifier">
                   <button class="roll-thief-skill" data-skill="thief_climb" style="padding:6px 12px;white-space:nowrap;">Roll</button>
                   <div class="thief-skill-result" style="font-size:12px;font-weight:600;text-align:center;min-width:110px;"></div>
                 </div>
@@ -3020,7 +3020,7 @@ const SHEET_HTML = `
                   </div>
                 </div>
                 <div style="display:flex;gap:12px;align-items:center;margin-left:auto;">
-                  <input type="number" class="thief-skill-modifier" placeholder="+/-" style="width:60px;padding:4px;text-align:center;" title="Situational modifier">
+                  <input type="number" class="thief-skill-modifier" placeholder="" style="width:60px;padding:4px;text-align:center;" title="Situational modifier">
                   <button class="roll-thief-skill" data-skill="thief_readlang" style="padding:6px 12px;white-space:nowrap;">Roll</button>
                   <div class="thief-skill-result" style="font-size:12px;font-weight:600;text-align:center;min-width:110px;"></div>
                 </div>
@@ -3557,7 +3557,7 @@ const SHEET_HTML = `
 		</div>
 		<div style="margin-top:4px;">
 		  <strong>Attacks/Round:</strong> 
-		  <input class="combat-attacks-per-round" type="text" placeholder="1" style="width:40px;padding:2px 4px;text-align:center;background:var(--glass);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text);font-size:11px;">
+		  <input class="combat-attacks-per-round" type="text" placeholder="" style="width:40px;padding:2px 4px;text-align:center;background:var(--glass);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text);font-size:11px;">
 		</div>
 	  </div>
 	  
@@ -3684,7 +3684,7 @@ const SHEET_HTML = `
 	    <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">Worker URL</label>
 	    <p style="font-size:11px;color:var(--muted);margin:0 0 6px;">Deploy the gsheets-worker to your Cloudflare account and paste the URL here.</p>
 	    <div style="display:flex;gap:6px;margin-bottom:4px;">
-	      <input type="text" class="kv-worker-url-inp" placeholder="https://gsheets-worker.your-subdomain.workers.dev" style="flex:1;padding:6px 8px;font-size:12px;background:var(--glass);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);">
+	      <input type="text" class="kv-worker-url-inp" placeholder="" style="flex:1;padding:6px 8px;font-size:12px;background:var(--glass);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);">
 	      <button class="kv-save-worker-url" style="padding:6px 12px;font-size:12px;">Save</button>
 	    </div>
 	    <div class="kv-worker-url-status" style="font-size:11px;color:var(--accent-light);min-height:16px;margin-bottom:16px;"></div>
@@ -3809,7 +3809,7 @@ const SHEET_HTML = `
 	      weightless on purpose: encumbrance covers it with the flat 5 lb clothing allowance.
 	    </p>
 	    <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
-	      <input class="goods-search ephemeral" type="text" placeholder="Search goods and services..." style="flex:1;min-width:180px;">
+	      <input class="goods-search ephemeral" type="text" placeholder="" style="flex:1;min-width:180px;">
 	      <select class="goods-category-filter" style="width:160px;">
 	        <option value="">All Categories</option>
 	        <option value="Clothing">Clothing</option>

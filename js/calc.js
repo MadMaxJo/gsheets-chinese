@@ -10456,7 +10456,7 @@ PROF_ABILITY_BUILDERS['jumping'] = function (root, entry, panelEl) {
         '<div style="font-weight:600;margin-bottom:4px;">Pole vault</div>' +
         '<div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;">' +
           '<input type="number" class="jmp-pole" min="0" step="0.5" ' +
-            'value="' + (pole !== null ? trim(pole) : '') + '" placeholder="ft" ' +
+            'value="' + (pole !== null ? trim(pole) : '') + '" placeholder="" ' +
             'style="width:64px;flex-shrink:0;padding:2px 4px;font-size:11px;">' +
           '<span>Pole length' +
             (poleMin !== null
